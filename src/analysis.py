@@ -53,8 +53,9 @@ def main():
         f"Средний чек: {average_num(records):.2f}",
     ]
     save_res('results/answers.txt', lines)
-
+    print()
     values = np.array([sum_rubble(row) for row in records])
+    print(values)
     print('сколько в массиве значений:', values.shape)
     print('среднее:', values.mean(), 'максимум:', values.max())
     above_average = values[values > values.mean()]
