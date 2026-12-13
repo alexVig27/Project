@@ -1,4 +1,5 @@
 from load_data import load_sales_data
+import numpy as np
 
 def sum_rubble(d: dict) -> float:
     return d['quantity'] * d['unit_price']
@@ -52,6 +53,16 @@ def main():
         f"Средний чек: {average_num(records):.2f}",
     ]
     save_res('results/answers.txt', lines)
+
+    values = np.array([sum_rubble(row) for row in records])
+    print('сколько в массиве значений:', values.shape)
+    print('среднее:', values.mean(), 'максимум:', values.max())
+    above_average = values[values > values.mean()]
+    print('сколько значений выше среднего:', len(above_average))
+
+    table = np.array([[row["unit_price"], row["quantity"]] for row in records])
+    print('форма:', table.shape)
+    print('первые три строки и два столбца:', table[:3, :2])
 
 if __name__ == "__main__":
     main()
