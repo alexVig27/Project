@@ -1,5 +1,3 @@
-
-
 from load_data import load_sales_data
 
 def sum_rubble(d: dict) -> float:
@@ -41,7 +39,7 @@ def save_res(file: str, lines: list[str]):
             f.write(line + '\n')
 
 def main():
-    records = load_sales_data('../data/source.csv')
+    records = load_sales_data('data/source.csv')
     lines = [
         f"Строк в файле: {len(records)}",
         f"Общая выручка: {total_revenue(records):.2f}",
