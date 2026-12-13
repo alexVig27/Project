@@ -53,7 +53,7 @@ def main():
         f"Выручка в Naypyitaw: {group_revenue(records, "city")['Naypyitaw']:.2f}",
         f"Средний чек: {average_num(records):.2f}",
     ]
-    save_res('..results/answers.txt', lines)
+    save_res('results/answers.txt', lines)
 
 if __name__ == "__main__":
     main()
